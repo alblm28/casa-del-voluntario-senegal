@@ -1,6 +1,6 @@
 package com.github.alblm28.casavoluntario.service;
 
-import com.github.alblm28.casavoluntario.dto.response.CalendarioEventoResponseDTO;
+import com.github.alblm28.casavoluntario.dto.response.CalendarioResponseDTO;
 import com.github.alblm28.casavoluntario.entity.BloqueoCabania;
 import com.github.alblm28.casavoluntario.entity.SolicitudCabania;
 import com.github.alblm28.casavoluntario.repository.BloqueoCabaniaRepository;
@@ -22,11 +22,11 @@ public class CalendarioService {
 
 
     @Transactional(readOnly = true)
-    public List<CalendarioEventoResponseDTO> obtenerEventos(
+    public List<CalendarioResponseDTO> obtenerEventos(
             LocalDate fechaInicio,
             LocalDate fechaFin) {
 
-        List<CalendarioEventoResponseDTO> eventos = new ArrayList<>();
+        List<CalendarioResponseDTO> eventos = new ArrayList<>();
 
        //fin definido
         List<BloqueoCabania> bloqueosConFin =
@@ -52,7 +52,7 @@ public class CalendarioService {
             String descripcion = sc.getSolicitud().getNombre()
                     + " " + sc.getSolicitud().getApellido1();
 
-            eventos.add(new CalendarioEventoResponseDTO(
+            eventos.add(new CalendarioResponseDTO(
                     sc.getCabania().getNombre(),
                     sc.getCabania().getId(),
                     sc.getSolicitud().getFechaInicio(),
@@ -67,8 +67,8 @@ public class CalendarioService {
 
    // a calendario
    
-    private CalendarioEventoResponseDTO toEventoBloqueo(BloqueoCabania b) {
-        return new CalendarioEventoResponseDTO(
+    private CalendarioResponseDTO toEventoBloqueo(BloqueoCabania b) {
+        return new CalendarioResponseDTO(
                 b.getCabania().getNombre(),
                 b.getCabania().getId(),
                 b.getFechaInicio(),

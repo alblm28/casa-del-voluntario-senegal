@@ -17,7 +17,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.NotBlank;
-
+import java.math.BigDecimal;
+import jakarta.validation.constraints.DecimalMin;
 import java.util.ArrayList;
 import java.util.List;
 

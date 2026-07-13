@@ -10,7 +10,7 @@ public class CasaVoluntarioSenegalBackendApplication implements CommandLineRunne
 	public static void main(String[] args) {
 		SpringApplication.run(CasaVoluntarioSenegalBackendApplication.class, args);
 	}
-@Override //metodo implementado q se ejecuta al arrancar
+@Override 
     public void run(String... args) throws Exception {
         System.out.println("iniciado correctamente");
     }

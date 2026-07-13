@@ -1,7 +1,7 @@
 package com.github.alblm28.casavoluntario.dto.response;
 import java.time.LocalDate;
 
-public record CalendarioEventoResponseDTO(
+public record CalendarioResponseDTO(
     
         String cabanaNombre,
         Long cabaniaId,

@@ -13,7 +13,7 @@ import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import java.util.ArrayList;
+//import java.util.ArrayList;
 import java.util.List;
 
 
@@ -110,21 +110,19 @@ public class CabaniaService {
     }
 //a DTO
     private CabaniaResumenResponseDTO toResumenDTO(Cabania cabania) {
-        String imagenPrincipal = cabaniaImagenRepository
+        List<String> listaDeUrls = cabaniaImagenRepository
                 .findByCabaniaIdOrderByOrdenAsc(cabania.getId())
                 .stream()
-                .findFirst() 
                 .map(ci -> ci.getImagen().getUrl())
-                .orElse(null); 
+                .toList();
 
         return new CabaniaResumenResponseDTO(
                 cabania.getId(),
                 cabania.getNombre(),
                 cabania.getCapacidad(),
-                imagenPrincipal
+                listaDeUrls
         );
     }
-
     private CabaniaDetalleResponseDTO toDetalleDTO(Cabania cabania) {
         List<String> urls = cabaniaImagenRepository
                 .findByCabaniaIdOrderByOrdenAsc(cabania.getId())
