@@ -82,6 +82,8 @@ public class CabaniaService {
         cabania.setEnchufe(dto.getEnchufe());
         cabania.setMosquitera(dto.getMosquitera());
         cabania.setCocina(dto.getCocina());
+        cabania.setPrecioNoche(dto.getPrecioNoche());
+        
     }
 
 
@@ -120,6 +122,7 @@ public class CabaniaService {
                 cabania.getId(),
                 cabania.getNombre(),
                 cabania.getCapacidad(),
+                cabania.getPrecioNoche(),
                 listaDeUrls
         );
     }
@@ -139,6 +142,7 @@ public class CabaniaService {
                 cabania.getEnchufe(),
                 cabania.getMosquitera(),
                 cabania.getCocina(),
+                cabania.getPrecioNoche(),
                 urls
         );
     }

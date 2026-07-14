@@ -1,6 +1,8 @@
 package com.github.alblm28.casavoluntario.dto.response;
 
 import com.github.alblm28.casavoluntario.entity.enums.TipoCama;
+
+import java.math.BigDecimal;
 import java.util.List;
 
 public record CabaniaDetalleResponseDTO(
@@ -12,5 +14,6 @@ public record CabaniaDetalleResponseDTO(
         Boolean enchufe,
         Boolean mosquitera,
         Boolean cocina,
+        BigDecimal precioNoche,
         List<String> imagenesUrl
 ) {}

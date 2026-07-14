@@ -2,7 +2,11 @@
 package com.github.alblm28.casavoluntario.dto.request;
 
 import com.github.alblm28.casavoluntario.entity.enums.TipoCama;
+
+import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Min;
+
+import java.math.BigDecimal;
 import java.util.List;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -39,6 +43,10 @@ public class CabaniaRequestDTO {
 
     @NotNull(message = "Indica si tiene cocina propia")
     private Boolean cocina;
+
+    @NotNull(message = "El precio es obligatorio")
+@DecimalMin(value = "0.0", inclusive = true, message = "El precio no puede ser negativo")
+private BigDecimal precioNoche;
 
     private List<String> imagenesUrl;
 }
