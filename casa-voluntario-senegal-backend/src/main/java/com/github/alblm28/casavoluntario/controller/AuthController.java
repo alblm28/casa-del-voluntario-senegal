@@ -27,9 +27,7 @@ public class AuthController {
             Authentication auth = authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(
                             credenciales.get("username"),
-                            credenciales.get("password")
-                    )
-            );
+                            credenciales.get("password")));
 
             String token = jwtUtil.generarToken(auth.getName());
             return ResponseEntity.ok(Map.of("token", token));
