@@ -21,11 +21,11 @@ public class Imagen {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    //TODO regex url
+    // TODO regex url
     @NotBlank(message = "Debe indicar una URL")
     @Column(nullable = false, unique = true, length = 500)
     private String url;
 
-   @Column(length = 50)
+    @Column(length = 50)
     private String nombre;
 }

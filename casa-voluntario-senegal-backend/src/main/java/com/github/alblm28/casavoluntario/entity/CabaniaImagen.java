@@ -13,10 +13,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-@Table(name = "cabania_imagen", 
-     uniqueConstraints = @UniqueConstraint(name = "uk_cabania_imagen_orden",
-        columnNames = {"cabania_id", "orden"}
-    ))
+@Table(name = "cabania_imagen", uniqueConstraints = @UniqueConstraint(name = "uk_cabania_imagen_orden", columnNames = {
+        "cabania_id", "orden" }))
 @Entity
 @Getter
 @Setter

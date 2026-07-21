@@ -62,11 +62,11 @@ public class Cabania {
     @Column(nullable = false)
     private Boolean mosquitera;
 
-     @NotNull(message = "Debe indicar si tiene cocina propia")
+    @NotNull(message = "Debe indicar si tiene cocina propia")
     @Column(nullable = false)
     private Boolean cocina;
 
-    //relaciones
+   
 
     @OneToMany(mappedBy = "cabania", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<CabaniaImagen> imagenes = new ArrayList<>();
@@ -75,7 +75,6 @@ public class Cabania {
     private List<SolicitudCabania> solicitudes = new ArrayList<>();
 
     @OneToMany(mappedBy = "cabania", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<BloqueoCabania> bloqueos= new ArrayList<>();
+    private List<BloqueoCabania> bloqueos = new ArrayList<>();
 
-    
 }

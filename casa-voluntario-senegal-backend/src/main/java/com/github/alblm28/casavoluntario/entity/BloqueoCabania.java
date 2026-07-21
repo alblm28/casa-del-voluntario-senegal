@@ -34,7 +34,7 @@ public class BloqueoCabania {
     @Column(nullable = false)
     private LocalDate fechaInicio;
 
-    // puede ser null para mantenimientos indefinidos
+    // puede ser null xq contempla mantenimientos indefinidos
     private LocalDate fechaFin;
 
     @NotNull(message = "El motivo es obligatorio")

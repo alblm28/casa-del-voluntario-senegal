@@ -11,7 +11,7 @@ import java.time.LocalDate;
 
 @Getter
 @Setter
-@NoArgsConstructor
+@NoArgsConstructor  
 public class BloqueoCabaniaRequestDTO {
 
     @NotNull(message = "La fecha de inicio es obligatoria")

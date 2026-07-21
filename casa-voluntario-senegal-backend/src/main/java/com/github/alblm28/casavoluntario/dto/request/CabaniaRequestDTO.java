@@ -28,7 +28,7 @@ public class CabaniaRequestDTO {
     private String descripcion;
 
     @NotNull(message = "La capacidad es obligatoria")
-    
+
     @Min(value = 1, message = "La capacidad mínima es 1")
     private Integer capacidad;
 
@@ -45,8 +45,8 @@ public class CabaniaRequestDTO {
     private Boolean cocina;
 
     @NotNull(message = "El precio es obligatorio")
-@DecimalMin(value = "0.0", inclusive = true, message = "El precio no puede ser negativo")
-private BigDecimal precioNoche;
+    @DecimalMin(value = "0.0", inclusive = true, message = "El precio no puede ser negativo")
+    private BigDecimal precioNoche;
 
     private List<String> imagenesUrl;
 }

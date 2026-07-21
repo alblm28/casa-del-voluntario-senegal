@@ -16,7 +16,6 @@ import org.springframework.transaction.annotation.Transactional;
 //import java.util.ArrayList;
 import java.util.List;
 
-
 @Service
 @RequiredArgsConstructor
 public class CabaniaService {
@@ -25,7 +24,7 @@ public class CabaniaService {
     private final ImagenRepository imagenRepository;
     private final CabaniaImagenRepository cabaniaImagenRepository;
 
-    //publico general
+    // publico general
     @Transactional(readOnly = true)
     public List<CabaniaResumenResponseDTO> listarResumenes() {
         return cabaniaRepository.findAll()
@@ -33,14 +32,16 @@ public class CabaniaService {
                 .map(this::toResumenDTO)
                 .toList();
     }
-//publico detalle
+
+    // publico detalle
     @Transactional(readOnly = true)
     public CabaniaDetalleResponseDTO obtenerDetalle(Long id) {
         Cabania cabania = cabaniaRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Cabaña no encontrada con id: " + id));
         return toDetalleDTO(cabania);
     }
-//admin crear
+
+    // admin crear
     @Transactional
     public CabaniaDetalleResponseDTO crear(CabaniaRequestDTO dto) {
         Cabania cabania = new Cabania();
@@ -50,7 +51,7 @@ public class CabaniaService {
         return toDetalleDTO(cabania);
     }
 
-   // admin editar
+    // admin editar
     @Transactional
     public CabaniaDetalleResponseDTO editar(Long id, CabaniaRequestDTO dto) {
         Cabania cabania = cabaniaRepository.findById(id)
@@ -64,7 +65,8 @@ public class CabaniaService {
         cabaniaRepository.save(cabania);
         return toDetalleDTO(cabania);
     }
-//admin eliminar
+
+    // admin eliminar
     @Transactional
     public void eliminar(Long id) {
         if (!cabaniaRepository.existsById(id)) {
@@ -73,7 +75,6 @@ public class CabaniaService {
         cabaniaRepository.deleteById(id);
     }
 
-   
     private void rellenarCampos(Cabania cabania, CabaniaRequestDTO dto) {
         cabania.setNombre(dto.getNombre());
         cabania.setDescripcion(dto.getDescripcion());
@@ -83,17 +84,16 @@ public class CabaniaService {
         cabania.setMosquitera(dto.getMosquitera());
         cabania.setCocina(dto.getCocina());
         cabania.setPrecioNoche(dto.getPrecioNoche());
-        
+
     }
 
-
     private void guardarImagenes(Cabania cabania, List<String> urls) {
-        if (urls == null || urls.isEmpty()) return;
+        if (urls == null || urls.isEmpty())
+            return;
 
         for (int i = 0; i < urls.size(); i++) {
             String url = urls.get(i);
 
-          
             Imagen imagen = imagenRepository.findByUrl(url)
                     .orElseGet(() -> {
                         Imagen nueva = new Imagen();
@@ -110,7 +110,8 @@ public class CabaniaService {
             cabania.getImagenes().add(cabaniaImagen);
         }
     }
-//a DTO
+
+    // a DTO
     private CabaniaResumenResponseDTO toResumenDTO(Cabania cabania) {
         List<String> listaDeUrls = cabaniaImagenRepository
                 .findByCabaniaIdOrderByOrdenAsc(cabania.getId())
@@ -123,9 +124,9 @@ public class CabaniaService {
                 cabania.getNombre(),
                 cabania.getCapacidad(),
                 cabania.getPrecioNoche(),
-                listaDeUrls
-        );
+                listaDeUrls);
     }
+
     private CabaniaDetalleResponseDTO toDetalleDTO(Cabania cabania) {
         List<String> urls = cabaniaImagenRepository
                 .findByCabaniaIdOrderByOrdenAsc(cabania.getId())
@@ -143,7 +144,6 @@ public class CabaniaService {
                 cabania.getMosquitera(),
                 cabania.getCocina(),
                 cabania.getPrecioNoche(),
-                urls
-        );
+                urls);
     }
 }
