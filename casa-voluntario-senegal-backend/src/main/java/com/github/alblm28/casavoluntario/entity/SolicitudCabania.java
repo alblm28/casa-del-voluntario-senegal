@@ -22,8 +22,8 @@ public class SolicitudCabania {
     @JoinColumn(name = "solicitud_id", nullable = false)
     private Solicitud solicitud;
 
-    @Id 
+    @Id
     @ManyToOne(optional = false)
     @JoinColumn(name = "cabania_id", nullable = false)
-    private Cabania cabania; 
+    private Cabania cabania;
 }

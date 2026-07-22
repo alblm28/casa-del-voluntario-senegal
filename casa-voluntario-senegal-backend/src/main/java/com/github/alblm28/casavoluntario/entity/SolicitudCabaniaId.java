@@ -4,7 +4,7 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
- 
+
 import java.io.Serializable;
 
 @Getter
@@ -12,8 +12,8 @@ import java.io.Serializable;
 @NoArgsConstructor
 @EqualsAndHashCode
 public class SolicitudCabaniaId implements Serializable {
- 
+
     private Solicitud solicitud;
- 
+
     private Cabania cabania;
 }

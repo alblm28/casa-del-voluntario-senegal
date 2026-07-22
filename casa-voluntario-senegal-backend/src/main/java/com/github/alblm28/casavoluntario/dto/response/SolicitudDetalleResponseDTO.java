@@ -3,6 +3,8 @@ package com.github.alblm28.casavoluntario.dto.response;
 import java.time.LocalDate;
 import java.util.List;
 
+import com.github.alblm28.casavoluntario.entity.enums.EstadoSolicitud;
+
 public record SolicitudDetalleResponseDTO(
         Long id,
         String nombre,
@@ -15,5 +17,6 @@ public record SolicitudDetalleResponseDTO(
         LocalDate fechaInicio,
         LocalDate fechaFin,
         String mensaje,
-        List<String> cabanias
+        List<String> cabanias,
+        EstadoSolicitud estado
 ) {}
