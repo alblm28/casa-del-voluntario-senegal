@@ -1,0 +1,33 @@
+$kind: http-request
+name: http://localhost:8082/api/cabanias/1
+description: ""
+url: http://localhost:8082/api/admin/cabanias/1
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \  \"nombre\": \"Cabaña lamine\",\r
+
+    \  \"descripcion\": \"grande cocina vistas\",\r
+
+    \  \"capacidad\": 5,\r
+
+    \  \"precioNoche\": 26.26,\r
+
+    \  \"tipoCama\": \"MATRIMONIO\",\r
+
+    \  \"enchufe\": true,\r
+
+    \  \"mosquitera\": true,\r
+
+    \  \"cocina\": true,\r
+
+    \  \"imagenesUrl\": []\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc4NDAyODA3MCwiZXhwIjoxNzg0MTE0NDcwfQ.hyX81yb-ZOMrjSsLoBtQzbdH2taatI7FvbZfuzxHQgQ
+order: 2398151075444875

@@ -1,0 +1,6 @@
+$kind: http-request
+name: http://localhost:8081/api/cabanias
+description: ""
+url: http://localhost:8082/api/cabanias/1
+method: GET
+order: 1783981889131

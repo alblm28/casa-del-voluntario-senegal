@@ -1,0 +1,10 @@
+$kind: http-request
+name: http://localhost:8082/api/admin/solicitudes
+description: ""
+url: http://localhost:8082/api/admin/solicitudes/2
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc4NDAyODA3MCwiZXhwIjoxNzg0MTE0NDcwfQ.hyX81yb-ZOMrjSsLoBtQzbdH2taatI7FvbZfuzxHQgQ
+order: 419230265704347

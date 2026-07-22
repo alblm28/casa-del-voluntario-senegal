@@ -1,0 +1,35 @@
+$kind: http-request
+name: http://localhost:8082/api/solicitudes
+description: ""
+url: http://localhost:8082/api/solicitudes
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"nombre\": \"Alba\",\r
+
+    \  \"apellido1\": \"Llano\",\r
+
+    \  \"documentoIdentidad\": \"12345678Z\",\r
+
+    \  \"nacionalidad\": \"Española\",\r
+
+    \  \"email\": \"alba@email.com\",\r
+
+    \  \"telefono\": \"+34600111222\",\r
+
+    \  \"fechaInicio\": \"2026-07-15\",\r
+
+    \  \"fechaFin\": \"2026-07-26\",\r
+
+    \  \"mensaje\": \"hola\",\r
+
+    \  \"cabaniaIds\": [1,2]\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc4NDAyODA3MCwiZXhwIjoxNzg0MTE0NDcwfQ.hyX81yb-ZOMrjSsLoBtQzbdH2taatI7FvbZfuzxHQgQ
+order: 1784028936483

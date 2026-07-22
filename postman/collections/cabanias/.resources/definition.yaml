@@ -1,0 +1,9 @@
+$kind: collection
+name: cabanias
+variables:
+  - key: supabase_service_role_api_key_1eap
+    secret: true
+  - key: json_web_token_12kc
+    secret: true
+  - key: json_web_token
+    secret: true
